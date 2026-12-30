@@ -11,7 +11,7 @@
         "astro": "html"
     },
 
-    "tailwindcss.includeLanguages": {
+    "tailwindCSS.includeLanguages": {
         "astro": "html"
     },
 
