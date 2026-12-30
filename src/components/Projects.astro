@@ -2,8 +2,14 @@
 import NextJS from "./icons/NextJS.astro";
 import Tailwind from "./icons/Tailwind.astro";
 import React from "./icons/React.astro";
+import Vue from "./icons/Vue.astro";
+import Nuxt from "./icons/Nuxt.astro";
+import Vite from "./icons/Vite.astro";
 
 const TAGS = {
+  VUE: { name: "Vue", class: "bg-black text-white", icon: Vue },
+  NUXT: { name: "Nuxt", class: "bg-black text-white", icon: Nuxt },
+  VITE: { name: "Vite", class: "bg-black text-white", icon: Vite },
   REACT: {
     name: "React",
     class: "bg-black text-white",
@@ -23,6 +29,24 @@ const TAGS = {
 
 const PROJECTS = [
   {
+    title: "Voleicito",
+    description:
+      "Find volleyball courts and pickup games by district, day, time, skill level, or court surface. Get directions to the court or add a new spot.",
+    github: "https://github.com/juanxc/voleicito",
+    image: "/projects/voleicito.webp",
+    frame: "bg-linear-to-br from-pink-200 to-purple-400",
+    tags: [TAGS.VUE, TAGS.NUXT],
+  },
+  {
+    title: "Cumple Familia - Birthday App",
+    description:
+      "Track family birthdays with a countdown and an offline calendar. Set reminders and personalize birthday greetings before sending them on WhatsApp.",
+    github: "https://github.com/juanxc/birthday-app",
+    image: "/projects/birthday.webp",
+    frame: "bg-linear-to-br from-amber-100 to-orange-400",
+    tags: [TAGS.REACT, TAGS.VITE],
+  },
+  {
     title: "Hotelzz - Hotel Management App",
     description:
       "Hotel App that reserves, and rates rooms using react, nextjs, sanity and tailwind.",
@@ -35,11 +59,11 @@ const PROJECTS = [
 ---
 
 {
-  PROJECTS.map(({ title, description, image, tags }) => (
-    <article>
+  PROJECTS.map(({ title, description, image, frame, tags }) => (
+    <article class="mb-14 last:mb-0">
       <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
       <p class="text-lg mb-4 text-pretty">{description}</p>
-      <ul class="flex gap-x-2 flex-row mb-2">
+      <ul class="flex flex-wrap gap-2 mb-4">
         {tags.map((tag) => (
           <li>
             <span
@@ -51,11 +75,21 @@ const PROJECTS = [
           </li>
         ))}
       </ul>
-      <img
-        class="rounded shadow-2xl shadow-white/10"
-        src={image}
-        alt={`Screenshot of the project ${image}`}
-      />
+      <div
+        class:list={[
+          "rounded-xl overflow-hidden",
+          frame && [frame, "p-4 sm:p-8"],
+        ]}
+      >
+        <img
+          class="w-full rounded-lg shadow-xl"
+          src={image}
+          alt={`Screenshot of ${title}`}
+          width="1920"
+          height="1080"
+          loading="lazy"
+        />
+      </div>
     </article>
   ))
 }
