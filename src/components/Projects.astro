@@ -34,7 +34,7 @@ const PROJECTS = [
       "Find volleyball courts and pickup games by district, day, time, skill level, or court surface. Get directions to the court or add a new spot.",
     github: "https://github.com/juanxc/voleicito",
     image: "/projects/voleicito.webp",
-    frame: "bg-gradient-to-br from-pink-200 to-purple-400",
+    frame: "bg-linear-to-br from-pink-200 to-purple-400",
     tags: [TAGS.VUE, TAGS.NUXT],
   },
   {
@@ -43,7 +43,7 @@ const PROJECTS = [
       "Track family birthdays with a countdown and an offline calendar. Set reminders and personalize birthday greetings before sending them on WhatsApp.",
     github: "https://github.com/juanxc/birthday-app",
     image: "/projects/birthday.webp",
-    frame: "bg-gradient-to-br from-amber-100 to-orange-400",
+    frame: "bg-linear-to-br from-amber-100 to-orange-400",
     tags: [TAGS.REACT, TAGS.VITE],
   },
   {
@@ -75,7 +75,12 @@ const PROJECTS = [
           </li>
         ))}
       </ul>
-      <div class:list={["rounded-xl overflow-hidden", frame && [frame, "p-4 sm:p-8"]]}>
+      <div
+        class:list={[
+          "rounded-xl overflow-hidden",
+          frame && [frame, "p-4 sm:p-8"],
+        ]}
+      >
         <img
           class="w-full rounded-lg shadow-xl"
           src={image}
